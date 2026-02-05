@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Slip Gaji Karyawan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f6f8; }
+    .container { max-width: 400px; margin: 80px auto; background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.1); }
+    h2 { text-align:center; }
+    input { width:100%; padding:10px; margin:8px 0; }
+    button { width:100%; padding:10px; background:#2563eb; color:#fff; border:none; border-radius:4px; cursor:pointer; }
+    button:hover { background:#1e40af; }
+    .error { color:red; text-align:center; }
+    .hidden { display:none; }
+    ul { padding-left:20px; }
+  </style>
+</head>
+<body>
+
+<div class="container" id="loginBox">
+  <h2>Login Slip Gaji</h2>
+  <input type="text" id="user" placeholder="User ID" />
+  <input type="password" id="pass" placeholder="Password" />
+  <button onclick="login()">Login</button>
+  <p class="error" id="error"></p>
+</div>
+
+<div class="container hidden" id="slipBox">
+  <h2>Slip Gaji Anda</h2>
+  <p>Silakan download slip gaji:</p>
+  <ul id="slipList"></ul>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+  // contoh data user (SANGAT SEDERHANA)
+  // DAFTAR USER ID & PASSWORD (beri ke masing-masing karyawan)
+// nizmafairus : KRY01@2026
+// nabilakhairunnisa : KRY02@2026
+// nurman : KRY03@2026
+// denyirawan : KRY04@2026
+// sandyagustino : KRY05@2026
+// muhammadwardhana : KRY06@2026
+// elsaardifiani : KRY07@2026
+// putrimaharani : KRY08@2026
+// karyawan09 : KRY09@2026
+// karyawan10 : KRY10@2026
+// karyawan11 : KRY11@2026
+
+const users = {
+  "nizmafairus": { password: "KRY01@2026", slips: ["slip/karyawan01_januari.pdf"] },
+  "nabilakhairunnisa": { password: "KRY02@2026", slips: ["slip/karyawan02_januari.pdf"] },
+  "nurman": { password: "KRY03@2026", slips: ["slip/karyawan03_januari.pdf"] },
+  "denyirawan": { password: "KRY04@2026", slips: ["slip/karyawan04_januari.pdf"] },
+  "sandyagustino": { password: "KRY05@2026", slips: ["slip/SLIP GAJI SANDY AGUSTINO-JANUARI 2026.pdf"] },
+  "muhammadwardhana": { password: "KRY06@2026", slips: ["slip/SLIP GAJI MUHAMMAD WARDHANA-JANUARI 2026.pdf"] },
+  "elsaardifiani": { password: "KRY07@2026", slips: ["slip/SLIP GAJI ELSA ARDI FIANI-JANUARI 2026.pdf"] },
+  "putrimaharani": { password: "KRY08@2026", slips: ["slip/SLIP GAJI PUTRI MAHARANI-JANUARI 2026.pdf"] },
+  "karyawan09": { password: "KRY09@2026", slips: ["slip/karyawan09_januari.pdf"] },
+  "karyawan10": { password: "KRY10@2026", slips: ["slip/karyawan10_januari.pdf"] },
+  "karyawan11": { password: "KRY11@2026", slips: ["slip/karyawan11_januari.pdf"] }
+};
+
+  function login() {
+    const u = document.getElementById('user').value;
+    const p = document.getElementById('pass').value;
+
+    if (users[u] && users[u].password === p) {
+      document.getElementById('loginBox').classList.add('hidden');
+      document.getElementById('slipBox').classList.remove('hidden');
+
+      const list = document.getElementById('slipList');
+      list.innerHTML = '';
+
+      users[u].slips.forEach(file => {
+        const li = document.createElement('li');
+        li.innerHTML = `<a href="${file}" download>${file.split('/').pop()}</a>`;
+        list.appendChild(li);
+      });
+
+      document.getElementById('error').innerText = '';
+    } else {
+      document.getElementById('error').innerText = 'User ID atau Password salah';
+    }
+  }
+
+  function logout() {
+    document.getElementById('slipBox').classList.add('hidden');
+    document.getElementById('loginBox').classList.remove('hidden');
+    document.getElementById('user').value = '';
+    document.getElementById('pass').value = '';
+    document.getElementById('slipList').innerHTML = '';
+  }
+</script>
+
+</body>
+</html>
